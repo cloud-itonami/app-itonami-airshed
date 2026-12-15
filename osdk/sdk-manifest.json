@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-airshed-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiAirshed",
+  "ontologySha256": "a9c72e19ace2ed5c42cef0700f2cff5e1a020f2670372540da6f00d3f331fb35",
+  "ontologyMetadataSha256": "f5cd0192082fc984a0f90d965a273798d1d62adbd3686d74f300db27ea6d7c85",
+  "sdkTreeSha256": "02233a8ca0812779dda572ba56d26ba46f1ebaf8302002840a2b6bf32e928100",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "9811776f33aecb4f8678b32b33052404af60cfc8423e1df08175a5517a5c69ed"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "baeb40342b2012b888df193b6f902ee1bc0cf9d108686112839a0e10cffc484f"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "1cfca7c2223ccbcf0101b3cf1334235f07a12b58c52f6e24d7258f0d7c6c9dff"
+    },
+    {
+      "path": "sdk/ontology/actions/approveCouncilDecision.ts",
+      "sha256": "8222245fcbd2cda628b6a93663962bff2e606e1a373840c7768958c8a572275c"
+    },
+    {
+      "path": "sdk/ontology/actions/recordProvenanceObservation.ts",
+      "sha256": "c2fbc277eec22cd958884cb81a2d1f4d1818f1c3379f0289d368f7a25f552bff"
+    },
+    {
+      "path": "sdk/ontology/actions/registerCommunitySession.ts",
+      "sha256": "30f14171e7ef6e2931e21aa9b9b6ef3ce0f9245f5deeaab13786a7046a1f2650"
+    },
+    {
+      "path": "sdk/ontology/actions/submitInterventionProposal.ts",
+      "sha256": "386a69a738def9b4b6f44137ee5b51e16b26d16c7bb28408b0d24eda038e060e"
+    },
+    {
+      "path": "sdk/ontology/actions/updateExposureAssessment.ts",
+      "sha256": "205f3780b5c42faa02447cd7dd932a9e348ce7915d67cf81b57e3690c2a19c01"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "24ff6342bfd04a44169bc66c0ea8974ae74ff70b593f76b8d605daac5757cc33"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "d252b5ed05ab3526540f8e3e2f67bfe5df69be3349b5b20681bbb1d9cb62efd7"
+    },
+    {
+      "path": "sdk/ontology/objects/AccountableInstitution.ts",
+      "sha256": "e5e6bf4873ebc6768f2a3c0bb74ed7cf617ca8f4332a20742ae2ab9bd305aa51"
+    },
+    {
+      "path": "sdk/ontology/objects/AirshedRegion.ts",
+      "sha256": "ef6fcf8465c922ac68279b59b01b0d30871dc15ed3b681bb6a8152d2868bc8e5"
+    },
+    {
+      "path": "sdk/ontology/objects/CouncilDecision.ts",
+      "sha256": "9dcc55fc00a277449023adf294af57050303f389b05f64c948c76450deee8e61"
+    },
+    {
+      "path": "sdk/ontology/objects/EmissionSource.ts",
+      "sha256": "cfc9856030e47012bd3bbdf1a325b23233bda90de260a2bb0b83fab1b2e1ae1e"
+    },
+    {
+      "path": "sdk/ontology/objects/ExposureAssessment.ts",
+      "sha256": "30f4e2d99418854d326ac35ed8a55638b96e0fcf63dfe1ea039336299974fc77"
+    },
+    {
+      "path": "sdk/ontology/objects/InterventionProposal.ts",
+      "sha256": "c5e6bea5697f232424e001b736a880a5b2c5ff9e79fdcbca7f70f7b5866aa9c2"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
