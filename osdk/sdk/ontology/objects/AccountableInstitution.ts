@@ -17,24 +17,39 @@ import type {
 
 export namespace AccountableInstitution {
   export type PropertyKeys =
+    | 'activeRoleCount'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'engagementStatus'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'institutionCode'
     | 'institutionName'
     | 'jurisdictionLevel'
-    | 'lastCommunitySession'
+    | 'lastVerified'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly accountableRegions: AirshedRegion.ObjectSet;
+    readonly region: AirshedRegion.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ActiveRoleCount'
+     */
+    readonly activeRoleCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -47,12 +62,6 @@ export namespace AccountableInstitution {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EngagementStatus'
-     */
-    readonly engagementStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +101,21 @@ export namespace AccountableInstitution {
     /**
      *   property status: active
      *
-     *   display name: 'LastCommunitySession'
+     *   display name: 'LastVerified'
      */
-    readonly lastCommunitySession: $PropType['timestamp'] | undefined;
+    readonly lastVerified: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface AccountableInstitution extends $ObjectTypeDefinition {
     strictProps: AccountableInstitution.StrictProps;
     requiredProps: 'entityId';
     apiName: 'AccountableInstitution';
-    description: 'An institution accountable for air quality governance within an airshed, tracked for transition support and engagement.';
+    description: 'A government body or regulatory authority accountable for implementing or overseeing interventions within an airshed.';
     displayName: 'Accountable Institution';
     icon: {
       type: 'blueprint';
@@ -146,18 +167,30 @@ export interface AccountableInstitution extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      accountableRegions: $ObjectMetadata.Link<AirshedRegion, true>;
+      region: $ObjectMetadata.Link<AirshedRegion, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ActiveRoleCount'
+       */
+      activeRoleCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -170,12 +203,6 @@ export interface AccountableInstitution extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EngagementStatus'
-       */
-      engagementStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +242,21 @@ export interface AccountableInstitution extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastCommunitySession'
+       *   display name: 'LastVerified'
        */
-      lastCommunitySession: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastVerified: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

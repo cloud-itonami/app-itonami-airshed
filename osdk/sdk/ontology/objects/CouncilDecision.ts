@@ -17,24 +17,33 @@ import type {
 
 export namespace CouncilDecision {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'decisionDate'
     | 'decisionId'
-    | 'decisionStatus'
+    | 'decisionOutcome'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isSigned'
-    | 'meetingDate'
-    | 'relatedProposalIds'
+    | 'isPublicRecord'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'signedBy'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly governedProposals: InterventionProposal.ObjectSet;
+    readonly proposal: InterventionProposal.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -44,15 +53,21 @@ export namespace CouncilDecision {
     /**
      *   property status: active
      *
+     *   display name: 'DecisionDate'
+     */
+    readonly decisionDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'DecisionId'
      */
     readonly decisionId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DecisionStatus'
+     *   display name: 'DecisionOutcome'
      */
-    readonly decisionStatus: $PropType['string'] | undefined;
+    readonly decisionOutcome: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +95,27 @@ export namespace CouncilDecision {
     /**
      *   property status: active
      *
-     *   display name: 'IsSigned'
+     *   display name: 'IsPublicRecord'
      */
-    readonly isSigned: $PropType['boolean'] | undefined;
+    readonly isPublicRecord: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MeetingDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly meetingDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RelatedProposalIds'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly relatedProposalIds: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SignedBy'
+     */
+    readonly signedBy: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface CouncilDecision extends $ObjectTypeDefinition {
     strictProps: CouncilDecision.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CouncilDecision';
-    description: 'A signed meeting decision by the Airshed Council governing policy commitments or publications.';
+    description: 'A signed decision by the Airshed Council approving or rejecting an intervention proposal, constituting a policy commitment.';
     displayName: 'Council Decision';
     icon: {
       type: 'blueprint';
@@ -146,18 +167,24 @@ export interface CouncilDecision extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governedProposals: $ObjectMetadata.Link<InterventionProposal, true>;
+      proposal: $ObjectMetadata.Link<InterventionProposal, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -167,15 +194,21 @@ export interface CouncilDecision extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'DecisionDate'
+       */
+      decisionDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'DecisionId'
        */
       decisionId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DecisionStatus'
+       *   display name: 'DecisionOutcome'
        */
-      decisionStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      decisionOutcome: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +236,27 @@ export interface CouncilDecision extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsSigned'
+       *   display name: 'IsPublicRecord'
        */
-      isSigned: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isPublicRecord: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MeetingDate'
+       *   display name: 'OntologyVerificationState'
        */
-      meetingDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RelatedProposalIds'
+       *   display name: 'RepositoryAnchorId'
        */
-      relatedProposalIds: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SignedBy'
+       */
+      signedBy: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace recordProvenanceObservation {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -23,10 +29,10 @@ export namespace recordProvenanceObservation {
       nullable: false;
       type: 'boolean';
     };
-    emissionRateTpy: {
-      displayName: 'EmissionRateTpy';
+    emissionRateTpa: {
+      displayName: 'EmissionRateTpa';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'double';
     };
     entityId: {
@@ -47,20 +53,26 @@ export namespace recordProvenanceObservation {
       nullable: false;
       type: 'string';
     };
-    isPrimary: {
-      displayName: 'IsPrimary';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    lastObserved: {
-      displayName: 'LastObserved';
+    isRegulated: {
+      displayName: 'IsRegulated';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     provenanceLabel: {
       displayName: 'ProvenanceLabel';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -92,14 +104,16 @@ export namespace recordProvenanceObservation {
   };
 
   /**
-   * Attach a provenance-labelled observation to an emission source, updating the lastObserved timestamp and emission rate.
+   * Appends a provenance-labelled observation to an emission source record for auditability.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly emissionRateTpy?: ActionParam.PrimitiveType<'double'> | null;
+    readonly emissionRateTpa: ActionParam.PrimitiveType<'double'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
@@ -107,11 +121,13 @@ export namespace recordProvenanceObservation {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isPrimary: ActionParam.PrimitiveType<'boolean'>;
+    readonly isRegulated?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly lastObserved?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly provenanceLabel?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly sourceCategory: ActionParam.PrimitiveType<'string'>;
 
@@ -125,7 +141,7 @@ export namespace recordProvenanceObservation {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Attach a provenance-labelled observation to an emission source, updating the lastObserved timestamp and emission rate.
+     * Appends a provenance-labelled observation to an emission source record for auditability.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: recordProvenanceObservation.Params,
@@ -140,21 +156,23 @@ export namespace recordProvenanceObservation {
 }
 
 /**
- * Attach a provenance-labelled observation to an emission source, updating the lastObserved timestamp and emission rate.
+ * Appends a provenance-labelled observation to an emission source record for auditability.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"double">} [emissionRateTpy]
+ * @param {ActionParam.PrimitiveType<"double">} emissionRateTpa
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isPrimary
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastObserved]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isRegulated]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} [provenanceLabel]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} sourceCategory
  * @param {ActionParam.PrimitiveType<"string">} sourceCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
@@ -163,7 +181,7 @@ export namespace recordProvenanceObservation {
 export interface recordProvenanceObservation extends ActionDefinition<recordProvenanceObservation.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recordProvenanceObservation';
-    description: 'Attach a provenance-labelled observation to an emission source, updating the lastObserved timestamp and emission rate.';
+    description: 'Appends a provenance-labelled observation to an emission source record for auditability.';
     displayName: 'Record Provenance Observation';
     modifiedEntities: {
       EmissionSource: {

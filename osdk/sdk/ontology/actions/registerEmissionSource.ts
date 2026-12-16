@@ -8,9 +8,15 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace registerCommunitySession {
+export namespace registerEmissionSource {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -23,11 +29,11 @@ export namespace registerCommunitySession {
       nullable: false;
       type: 'boolean';
     };
-    engagementStatus: {
-      displayName: 'EngagementStatus';
+    emissionRateTpa: {
+      displayName: 'EmissionRateTpa';
       multiplicity: false;
-      nullable: true;
-      type: 'string';
+      nullable: false;
+      type: 'double';
     };
     entityId: {
       displayName: 'EntityId';
@@ -47,29 +53,41 @@ export namespace registerCommunitySession {
       nullable: false;
       type: 'string';
     };
-    institutionCode: {
-      displayName: 'InstitutionCode';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    institutionName: {
-      displayName: 'InstitutionName';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    jurisdictionLevel: {
-      displayName: 'JurisdictionLevel';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    lastCommunitySession: {
-      displayName: 'LastCommunitySession';
+    isRegulated: {
+      displayName: 'IsRegulated';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    provenanceLabel: {
+      displayName: 'ProvenanceLabel';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sourceCategory: {
+      displayName: 'SourceCategory';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    sourceCode: {
+      displayName: 'SourceCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,14 +104,16 @@ export namespace registerCommunitySession {
   };
 
   /**
-   * Log a community engagement session against an accountable institution, updating engagement status and session timestamp.
+   * Registers a new emission source within an airshed with provenance-labelled data and sector classification.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly engagementStatus?: ActionParam.PrimitiveType<'string'> | null;
+    readonly emissionRateTpa: ActionParam.PrimitiveType<'double'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
@@ -101,13 +121,17 @@ export namespace registerCommunitySession {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly institutionCode: ActionParam.PrimitiveType<'string'>;
+    readonly isRegulated?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly institutionName: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly jurisdictionLevel: ActionParam.PrimitiveType<'string'>;
+    readonly provenanceLabel?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly lastCommunitySession?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sourceCategory: ActionParam.PrimitiveType<'string'>;
+
+    readonly sourceCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,68 +141,71 @@ export namespace registerCommunitySession {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Log a community engagement session against an accountable institution, updating engagement status and session timestamp.
+     * Registers a new emission source within an airshed with provenance-labelled data and sector classification.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: registerCommunitySession.Params,
+      args: registerEmissionSource.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<registerCommunitySession.Params>,
+      args: ReadonlyArray<registerEmissionSource.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Log a community engagement session against an accountable institution, updating engagement status and session timestamp.
+ * Registers a new emission source within an airshed with provenance-labelled data and sector classification.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} [engagementStatus]
+ * @param {ActionParam.PrimitiveType<"double">} emissionRateTpa
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} institutionCode
- * @param {ActionParam.PrimitiveType<"string">} institutionName
- * @param {ActionParam.PrimitiveType<"string">} jurisdictionLevel
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastCommunitySession]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isRegulated]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [provenanceLabel]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} sourceCategory
+ * @param {ActionParam.PrimitiveType<"string">} sourceCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface registerCommunitySession extends ActionDefinition<registerCommunitySession.Signatures> {
+export interface registerEmissionSource extends ActionDefinition<registerEmissionSource.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'registerCommunitySession';
-    description: 'Log a community engagement session against an accountable institution, updating engagement status and session timestamp.';
-    displayName: 'Register Community Session';
+    apiName: 'registerEmissionSource';
+    description: 'Registers a new emission source within an airshed with provenance-labelled data and sector classification.';
+    displayName: 'Register Emission Source';
     modifiedEntities: {
-      AccountableInstitution: {
+      EmissionSource: {
         created: true;
         modified: false;
       };
     };
-    parameters: registerCommunitySession.ParamsDefinition;
-    rid: 'ri.action.register-community-session';
+    parameters: registerEmissionSource.ParamsDefinition;
+    rid: 'ri.action.register-emission-source';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'register-community-session';
+    unsanitizedApiName: 'register-emission-source';
 
-    signatures: registerCommunitySession.Signatures;
+    signatures: registerEmissionSource.Signatures;
   };
-  apiName: 'registerCommunitySession';
+  apiName: 'registerEmissionSource';
   type: 'action';
-  unsanitizedApiName: 'register-community-session';
+  unsanitizedApiName: 'register-emission-source';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const registerCommunitySession: registerCommunitySession = {
-  apiName: 'registerCommunitySession',
+export const registerEmissionSource: registerEmissionSource = {
+  apiName: 'registerEmissionSource',
   type: 'action',
-  unsanitizedApiName: 'register-community-session',
+  unsanitizedApiName: 'register-emission-source',
   osdkMetadata: $osdkMetadata,
 };

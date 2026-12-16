@@ -2,8 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { AirshedRegion } from './AirshedRegion.js';
-import type { ExposureAssessment } from './ExposureAssessment.js';
-import type { InterventionProposal } from './InterventionProposal.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,27 +17,33 @@ import type {
 
 export namespace EmissionSource {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'emissionRateTpy'
+    | 'emissionRateTpa'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isPrimary'
-    | 'lastObserved'
+    | 'isRegulated'
+    | 'ontologyVerificationState'
     | 'provenanceLabel'
+    | 'repositoryAnchorId'
     | 'sourceCategory'
     | 'sourceCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly airshedRegion: $SingleLinkAccessor<AirshedRegion>;
-    readonly exposureAssessments: ExposureAssessment.ObjectSet;
-    readonly proposal: $SingleLinkAccessor<InterventionProposal>;
+    readonly region: AirshedRegion.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -55,9 +59,9 @@ export namespace EmissionSource {
     /**
      *   property status: active
      *
-     *   display name: 'EmissionRateTpy'
+     *   display name: 'EmissionRateTpa'
      */
-    readonly emissionRateTpy: $PropType['double'] | undefined;
+    readonly emissionRateTpa: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -79,21 +83,27 @@ export namespace EmissionSource {
     /**
      *   property status: active
      *
-     *   display name: 'IsPrimary'
+     *   display name: 'IsRegulated'
      */
-    readonly isPrimary: $PropType['boolean'] | undefined;
+    readonly isRegulated: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastObserved'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastObserved: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ProvenanceLabel'
      */
     readonly provenanceLabel: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -148,7 +158,7 @@ export interface EmissionSource extends $ObjectTypeDefinition {
     strictProps: EmissionSource.StrictProps;
     requiredProps: 'entityId';
     apiName: 'EmissionSource';
-    description: 'A primary or secondary source of PM2.5 and its precursors within an airshed, with provenance-labelled observations.';
+    description: 'A point, line, or area source of PM2.5 or its precursors within an airshed, classified by sector and fuel type.';
     displayName: 'Emission Source';
     icon: {
       type: 'blueprint';
@@ -157,20 +167,24 @@ export interface EmissionSource extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      airshedRegion: $ObjectMetadata.Link<AirshedRegion, false>;
-      exposureAssessments: $ObjectMetadata.Link<ExposureAssessment, true>;
-      proposal: $ObjectMetadata.Link<InterventionProposal, false>;
+      region: $ObjectMetadata.Link<AirshedRegion, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,9 +200,9 @@ export interface EmissionSource extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EmissionRateTpy'
+       *   display name: 'EmissionRateTpa'
        */
-      emissionRateTpy: $PropertyDef<'double', 'nullable', 'single'>;
+      emissionRateTpa: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,21 +224,27 @@ export interface EmissionSource extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsPrimary'
+       *   display name: 'IsRegulated'
        */
-      isPrimary: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isRegulated: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastObserved'
+       *   display name: 'OntologyVerificationState'
        */
-      lastObserved: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ProvenanceLabel'
        */
       provenanceLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace submitInterventionProposal {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -29,8 +35,8 @@ export namespace submitInterventionProposal {
       nullable: false;
       type: 'string';
     };
-    estimatedImpact: {
-      displayName: 'EstimatedImpact';
+    estimatedCostCr: {
+      displayName: 'EstimatedCostCr';
       multiplicity: false;
       nullable: true;
       type: 'double';
@@ -41,10 +47,22 @@ export namespace submitInterventionProposal {
       nullable: false;
       type: 'string';
     };
+    expectedImpactPct: {
+      displayName: 'ExpectedImpactPct';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     proposalId: {
@@ -53,29 +71,23 @@ export namespace submitInterventionProposal {
       nullable: false;
       type: 'string';
     };
-    proposalType: {
-      displayName: 'ProposalType';
+    proposalTitle: {
+      displayName: 'ProposalTitle';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    requiresCouncilDecision: {
-      displayName: 'RequiresCouncilDecision';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
     submittedAt: {
       displayName: 'SubmittedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
-    };
-    targetSources: {
-      displayName: 'TargetSources';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,30 +104,34 @@ export namespace submitInterventionProposal {
   };
 
   /**
-   * Create a new source-control portfolio or alert proposal for Airshed Council review, flagging whether a signed decision is required.
+   * Submits a source-control portfolio or alert proposal for review by the Airshed Council.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
-    readonly estimatedImpact?: ActionParam.PrimitiveType<'double'> | null;
+    readonly estimatedCostCr?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
+    readonly expectedImpactPct: ActionParam.PrimitiveType<'double'>;
+
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly proposalId: ActionParam.PrimitiveType<'string'>;
 
-    readonly proposalType: ActionParam.PrimitiveType<'string'>;
+    readonly proposalTitle: ActionParam.PrimitiveType<'string'>;
 
-    readonly requiresCouncilDecision?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly submittedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
-    readonly targetSources: ActionParam.PrimitiveType<'integer'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +141,7 @@ export namespace submitInterventionProposal {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Create a new source-control portfolio or alert proposal for Airshed Council review, flagging whether a signed decision is required.
+     * Submits a source-control portfolio or alert proposal for review by the Airshed Council.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: submitInterventionProposal.Params,
@@ -140,30 +156,32 @@ export namespace submitInterventionProposal {
 }
 
 /**
- * Create a new source-control portfolio or alert proposal for Airshed Council review, flagging whether a signed decision is required.
+ * Submits a source-control portfolio or alert proposal for review by the Airshed Council.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
- * @param {ActionParam.PrimitiveType<"double">} [estimatedImpact]
+ * @param {ActionParam.PrimitiveType<"double">} [estimatedCostCr]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"double">} expectedImpactPct
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} proposalId
- * @param {ActionParam.PrimitiveType<"string">} proposalType
- * @param {ActionParam.PrimitiveType<"boolean">} [requiresCouncilDecision]
+ * @param {ActionParam.PrimitiveType<"string">} proposalTitle
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [submittedAt]
- * @param {ActionParam.PrimitiveType<"integer">} targetSources
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface submitInterventionProposal extends ActionDefinition<submitInterventionProposal.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'submitInterventionProposal';
-    description: 'Create a new source-control portfolio or alert proposal for Airshed Council review, flagging whether a signed decision is required.';
+    description: 'Submits a source-control portfolio or alert proposal for review by the Airshed Council.';
     displayName: 'Submit Intervention Proposal';
     modifiedEntities: {
       InterventionProposal: {

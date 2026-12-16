@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-airshed under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,7 +128,7 @@ export const objAirshedRegion = defineObject({
   apiName: "AirshedRegion",
   displayName: "Airshed Region",
   pluralDisplayName: "Airshed Regions",
-  description: "A geographic airshed unit of analysis (e.g., Delhi-NCR / Indo-Gangetic Plain) that may span multiple state borders.",
+  description: "A geographic airshed unit of analysis (e.g., Delhi-NCR / Indo-Gangetic Plain) that transcends political boundaries and captures both primary and secondary PM2.5 sources.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -94,11 +138,14 @@ export const objAirshedRegion = defineObject({
     regionName: str(),
     areaKm2: dbl(),
     populationExposure: int(),
-    lastAssessment: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    lastUpdated: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -108,7 +155,7 @@ export const objEmissionSource = defineObject({
   apiName: "EmissionSource",
   displayName: "Emission Source",
   pluralDisplayName: "Emission Sources",
-  description: "A primary or secondary source of PM2.5 and its precursors within an airshed, with provenance-labelled observations.",
+  description: "A point, line, or area source of PM2.5 or its precursors within an airshed, classified by sector and fuel type.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -116,14 +163,16 @@ export const objEmissionSource = defineObject({
     entityId: str(),
     sourceCode: str(),
     sourceCategory: str(),
-    isPrimary: bool(),
-    emissionRateTpy: dbl(),
+    emissionRateTpa: dbl(),
+    isRegulated: bool(),
     provenanceLabel: str(),
-    lastObserved: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -133,21 +182,24 @@ export const objExposureAssessment = defineObject({
   apiName: "ExposureAssessment",
   displayName: "Exposure Assessment",
   pluralDisplayName: "Exposure Assessments",
-  description: "A derived scenario or measurement capturing population-level PM2.5 exposure within an airshed.",
+  description: "A derived scenario quantifying population-level exposure to PM2.5 concentrations within a given airshed and time window.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     assessmentId: str(),
-    pm25AnnualMean: dbl(),
-    exposureLevel: str(),
-    isDerivedScenario: bool(),
+    pm25Concentration: dbl(),
+    exposedPopulation: int(),
     assessmentDate: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isDerivedScenario: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -157,22 +209,24 @@ export const objInterventionProposal = defineObject({
   apiName: "InterventionProposal",
   displayName: "Intervention Proposal",
   pluralDisplayName: "Intervention Proposals",
-  description: "A proposed source-control portfolio or alert for consideration by the Airshed Council; never auto-executed.",
+  description: "A proposed source-control portfolio or alert for the Airshed Council, containing recommended interventions with expected impact estimates.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     proposalId: str(),
-    proposalType: str(),
-    targetSources: int(),
-    estimatedImpact: dbl(),
-    requiresCouncilDecision: bool(),
+    proposalTitle: str(),
+    expectedImpactPct: dbl(),
+    estimatedCostCr: dbl(),
     submittedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -182,21 +236,24 @@ export const objCouncilDecision = defineObject({
   apiName: "CouncilDecision",
   displayName: "Council Decision",
   pluralDisplayName: "Council Decisions",
-  description: "A signed meeting decision by the Airshed Council governing policy commitments or publications.",
+  description: "A signed decision by the Airshed Council approving or rejecting an intervention proposal, constituting a policy commitment.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     decisionId: str(),
-    decisionStatus: str(),
-    isSigned: bool(),
-    meetingDate: ts(),
-    relatedProposalIds: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    decisionOutcome: str(),
+    signedBy: str(),
+    decisionDate: ts(),
+    isPublicRecord: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -206,7 +263,7 @@ export const objAccountableInstitution = defineObject({
   apiName: "AccountableInstitution",
   displayName: "Accountable Institution",
   pluralDisplayName: "Accountable Institutions",
-  description: "An institution accountable for air quality governance within an airshed, tracked for transition support and engagement.",
+  description: "A government body or regulatory authority accountable for implementing or overseeing interventions within an airshed.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -215,76 +272,93 @@ export const objAccountableInstitution = defineObject({
     institutionCode: str(),
     institutionName: str(),
     jurisdictionLevel: str(),
-    engagementStatus: str(),
-    lastCommunitySession: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    activeRoleCount: int(),
+    lastVerified: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkAirshedContainsSource = defineLink({
-  apiName: "airshedContainsSource",
+export const linkSourceInRegion = defineLink({
+  apiName: "sourceInRegion",
   one: {
-    object: objAirshedRegion,
+    object: objEmissionSource,
     metadata: {
-      apiName: "emissionSources",
-      displayName: "emissionSources",
-      pluralDisplayName: "emissionSources",
+      apiName: "region",
+      displayName: "region",
+      pluralDisplayName: "region",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objEmissionSource,
+    object: objAirshedRegion,
     metadata: {
-      apiName: "airshedRegion",
-      displayName: "airshedRegion",
-      pluralDisplayName: "airshedRegion",
+      apiName: "sources",
+      displayName: "sources",
+      pluralDisplayName: "sources",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkSourceContributesToExposure = defineLink({
-  apiName: "sourceContributesToExposure",
+export const linkAssessmentForRegion = defineLink({
+  apiName: "assessmentForRegion",
   one: {
-    object: objEmissionSource,
+    object: objExposureAssessment,
     metadata: {
-      apiName: "exposureAssessments",
-      displayName: "exposureAssessments",
-      pluralDisplayName: "exposureAssessments",
+      apiName: "region",
+      displayName: "region",
+      pluralDisplayName: "region",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objAirshedRegion,
+    metadata: {
+      apiName: "assessments",
+      displayName: "assessments",
+      pluralDisplayName: "assessments",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkProposalAddressesAssessment = defineLink({
+  apiName: "proposalAddressesAssessment",
+  one: {
+    object: objInterventionProposal,
+    metadata: {
+      apiName: "assessment",
+      displayName: "assessment",
+      pluralDisplayName: "assessment",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objExposureAssessment,
     metadata: {
-      apiName: "source",
-      displayName: "source",
-      pluralDisplayName: "source",
+      apiName: "proposals",
+      displayName: "proposals",
+      pluralDisplayName: "proposals",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkProposalTargetsSources = defineLink({
-  apiName: "proposalTargetsSources",
+export const linkDecisionOnProposal = defineLink({
+  apiName: "decisionOnProposal",
   one: {
-    object: objInterventionProposal,
-    metadata: {
-      apiName: "targetedSources",
-      displayName: "targetedSources",
-      pluralDisplayName: "targetedSources",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objEmissionSource,
+    object: objCouncilDecision,
     metadata: {
       apiName: "proposal",
       displayName: "proposal",
@@ -292,66 +366,98 @@ export const linkProposalTargetsSources = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkDecisionGovernsProposal = defineLink({
-  apiName: "decisionGovernsProposal",
-  one: {
-    object: objCouncilDecision,
-    metadata: {
-      apiName: "governedProposals",
-      displayName: "governedProposals",
-      pluralDisplayName: "governedProposals",
-      visibility: "NORMAL",
-    },
-  },
   toMany: {
     object: objInterventionProposal,
     metadata: {
-      apiName: "decision",
-      displayName: "decision",
-      pluralDisplayName: "decision",
+      apiName: "decisions",
+      displayName: "decisions",
+      pluralDisplayName: "decisions",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkInstitutionAccountableForRegion = defineLink({
-  apiName: "institutionAccountableForRegion",
+export const linkInstitutionOverseesRegion = defineLink({
+  apiName: "institutionOverseesRegion",
   one: {
     object: objAccountableInstitution,
     metadata: {
-      apiName: "accountableRegions",
-      displayName: "accountableRegions",
-      pluralDisplayName: "accountableRegions",
+      apiName: "region",
+      displayName: "region",
+      pluralDisplayName: "region",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objAirshedRegion,
     metadata: {
-      apiName: "institution",
-      displayName: "institution",
-      pluralDisplayName: "institution",
+      apiName: "institutions",
+      displayName: "institutions",
+      pluralDisplayName: "institutions",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const actionRecordProvenanceObservation = defineCreateObjectAction({
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "airshedCleanAirGovernanceToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "airshedCleanAirGovernanceGovernedRecords",
+      displayName: "airshedCleanAirGovernanceGovernedRecords",
+      pluralDisplayName: "airshedCleanAirGovernanceGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objAirshedRegion,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "airshedCleanAirGovernanceToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "airshedCleanAirGovernanceDomainItems",
+      displayName: "airshedCleanAirGovernanceDomainItems",
+      pluralDisplayName: "airshedCleanAirGovernanceDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objAirshedRegion,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
+export const actionRegisterEmissionSource = defineCreateObjectAction({
   objectType: objEmissionSource,
-  apiName: "record-provenance-observation",
-  displayName: "Record Provenance Observation",
-  description: "Attach a provenance-labelled observation to an emission source, updating the lastObserved timestamp and emission rate.",
+  apiName: "register-emission-source",
+  displayName: "Register Emission Source",
+  description: "Registers a new emission source within an airshed with provenance-labelled data and sector classification.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     sourceCode: reqStr(),
     sourceCategory: reqStr(),
-    isPrimary: reqBool(),
+    emissionRateTpa: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -364,13 +470,13 @@ export const actionSubmitInterventionProposal = defineCreateObjectAction({
   objectType: objInterventionProposal,
   apiName: "submit-intervention-proposal",
   displayName: "Submit Intervention Proposal",
-  description: "Create a new source-control portfolio or alert proposal for Airshed Council review, flagging whether a signed decision is required.",
+  description: "Submits a source-control portfolio or alert proposal for review by the Airshed Council.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     proposalId: reqStr(),
-    proposalType: reqStr(),
-    targetSources: reqInt(),
+    proposalTitle: reqStr(),
+    expectedImpactPct: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -383,13 +489,13 @@ export const actionApproveCouncilDecision = defineCreateObjectAction({
   objectType: objCouncilDecision,
   apiName: "approve-council-decision",
   displayName: "Approve Council Decision",
-  description: "Mark a council decision as approved and signed, enabling associated policy commitments or publications.",
+  description: "Records a signed council decision approving or rejecting an intervention proposal.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     decisionId: reqStr(),
-    decisionStatus: reqStr(),
-    isSigned: reqBool(),
+    decisionOutcome: reqStr(),
+    signedBy: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -402,13 +508,13 @@ export const actionUpdateExposureAssessment = defineCreateObjectAction({
   objectType: objExposureAssessment,
   apiName: "update-exposure-assessment",
   displayName: "Update Exposure Assessment",
-  description: "Revise a derived exposure scenario or record a new measurement, updating PM2.5 values and exposure level.",
+  description: "Updates or revises an exposure assessment with new monitoring data or modelled scenario results.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     assessmentId: reqStr(),
-    pm25AnnualMean: reqDbl(),
-    exposureLevel: reqStr(),
+    pm25Concentration: reqDbl(),
+    exposedPopulation: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -417,17 +523,17 @@ export const actionUpdateExposureAssessment = defineCreateObjectAction({
   },
 });
 
-export const actionRegisterCommunitySession = defineCreateObjectAction({
-  objectType: objAccountableInstitution,
-  apiName: "register-community-session",
-  displayName: "Register Community Session",
-  description: "Log a community engagement session against an accountable institution, updating engagement status and session timestamp.",
+export const actionRecordProvenanceObservation = defineCreateObjectAction({
+  objectType: objEmissionSource,
+  apiName: "record-provenance-observation",
+  displayName: "Record Provenance Observation",
+  description: "Appends a provenance-labelled observation to an emission source record for auditability.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    institutionCode: reqStr(),
-    institutionName: reqStr(),
-    jurisdictionLevel: reqStr(),
+    sourceCode: reqStr(),
+    sourceCategory: reqStr(),
+    emissionRateTpa: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
