@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { EmissionSource } from './EmissionSource.js';
+import type { AirshedRegion } from './AirshedRegion.js';
+import type { InterventionProposal } from './InterventionProposal.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,19 +20,23 @@ export namespace ExposureAssessment {
   export type PropertyKeys =
     | 'assessmentDate'
     | 'assessmentId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'exposureLevel'
+    | 'exposedPopulation'
     | 'governanceStatus'
     | 'isDerivedScenario'
-    | 'pm25AnnualMean'
+    | 'ontologyVerificationState'
+    | 'pm25Concentration'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly source: $SingleLinkAccessor<EmissionSource>;
+    readonly proposals: $SingleLinkAccessor<InterventionProposal>;
+    readonly region: AirshedRegion.ObjectSet;
   }
 
   export interface Props {
@@ -47,6 +52,12 @@ export namespace ExposureAssessment {
      *   display name: 'AssessmentId'
      */
     readonly assessmentId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,9 +85,9 @@ export namespace ExposureAssessment {
     /**
      *   property status: active
      *
-     *   display name: 'ExposureLevel'
+     *   display name: 'ExposedPopulation'
      */
-    readonly exposureLevel: $PropType['string'] | undefined;
+    readonly exposedPopulation: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +103,21 @@ export namespace ExposureAssessment {
     /**
      *   property status: active
      *
-     *   display name: 'Pm25AnnualMean'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly pm25AnnualMean: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Pm25Concentration'
+     */
+    readonly pm25Concentration: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +160,7 @@ export interface ExposureAssessment extends $ObjectTypeDefinition {
     strictProps: ExposureAssessment.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ExposureAssessment';
-    description: 'A derived scenario or measurement capturing population-level PM2.5 exposure within an airshed.';
+    description: 'A derived scenario quantifying population-level exposure to PM2.5 concentrations within a given airshed and time window.';
     displayName: 'Exposure Assessment';
     icon: {
       type: 'blueprint';
@@ -146,13 +169,14 @@ export interface ExposureAssessment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      source: $ObjectMetadata.Link<EmissionSource, false>;
+      proposals: $ObjectMetadata.Link<InterventionProposal, false>;
+      region: $ObjectMetadata.Link<AirshedRegion, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -170,6 +194,12 @@ export interface ExposureAssessment extends $ObjectTypeDefinition {
        *   display name: 'AssessmentId'
        */
       assessmentId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,9 +227,9 @@ export interface ExposureAssessment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExposureLevel'
+       *   display name: 'ExposedPopulation'
        */
-      exposureLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      exposedPopulation: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +245,21 @@ export interface ExposureAssessment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Pm25AnnualMean'
+       *   display name: 'OntologyVerificationState'
        */
-      pm25AnnualMean: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Pm25Concentration'
+       */
+      pm25Concentration: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

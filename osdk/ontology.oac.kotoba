@@ -2,115 +2,135 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology cloud.itonami.airshedevidencegovernance.ontology
+(ontology cloud.itonami.airshedcleanairgovernance.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-airshed")
-  (:iri-base "https://itonami.cloud/ns/airshed-evidence-governance#")
+  (:iri-base "https://itonami.cloud/ns/airshed-clean-air-governance#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :airshed-evidence-governance/AirshedRegion
+  (class :airshed-clean-air-governance/AirshedRegion
     (:extends [:kotoba/Resource])
-    (:implements [:airshed-evidence-governance/DomainGovernedArtifact])
-    (:primary-key :airshed-evidence-governance/entityId)
-    (:required [:airshed-evidence-governance/entityId :airshed-evidence-governance/regionCode :airshed-evidence-governance/regionName :airshed-evidence-governance/areaKm2 :airshed-evidence-governance/populationExposure :airshed-evidence-governance/lastAssessment])
-    (:invariant "An AirshedRegion must not be equated to a single administrative jurisdiction; cross-border PM2.5 transport must be modelled.")
-    (:meaning "Defines the geographic scope of analysis as an airshed rather than a political boundary."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :airshed-clean-air-governance/entityId)
+    (:required [:airshed-clean-air-governance/entityId :airshed-clean-air-governance/regionCode :airshed-clean-air-governance/regionName :airshed-clean-air-governance/areaKm2 :airshed-clean-air-governance/populationExposure :airshed-clean-air-governance/lastUpdated])
+    (:invariant "The actor may propose interventions and publish public-safe briefs but must never execute GRAP stages, permit actions, payments, or enforcem")
+    (:meaning "Defines the boundary between evidence-gathering and execution authority for the airshed actor."))
 
-  (class :airshed-evidence-governance/EmissionSource
+  (class :airshed-clean-air-governance/EmissionSource
     (:extends [:kotoba/Resource])
-    (:implements [:airshed-evidence-governance/DomainGovernedArtifact])
-    (:primary-key :airshed-evidence-governance/entityId)
-    (:required [:airshed-evidence-governance/entityId :airshed-evidence-governance/sourceCode :airshed-evidence-governance/sourceCategory :airshed-evidence-governance/isPrimary :airshed-evidence-governance/emissionRateTpy :airshed-evidence-governance/provenanceLabel :airshed-evidence-governance/lastObserved])
-    (:invariant "No EmissionSource observation may be recorded without a non-empty provenanceLabel.")
-    (:meaning "Ensures every emission observation carries a traceable provenance tag for auditability."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :airshed-clean-air-governance/entityId)
+    (:required [:airshed-clean-air-governance/entityId :airshed-clean-air-governance/sourceCode :airshed-clean-air-governance/sourceCategory :airshed-clean-air-governance/emissionRateTpa :airshed-clean-air-governance/isRegulated :airshed-clean-air-governance/provenanceLabel])
+    (:invariant "No EmissionSource or ExposureAssessment record may exist without a non-empty provenanceLabel property.")
+    (:meaning "Ensures every data point entering the ontology carries a verifiable provenance tag."))
 
-  (class :airshed-evidence-governance/ExposureAssessment
+  (class :airshed-clean-air-governance/ExposureAssessment
     (:extends [:kotoba/Resource])
-    (:implements [:airshed-evidence-governance/DomainGovernedArtifact])
-    (:primary-key :airshed-evidence-governance/entityId)
-    (:required [:airshed-evidence-governance/entityId :airshed-evidence-governance/assessmentId :airshed-evidence-governance/pm25AnnualMean :airshed-evidence-governance/exposureLevel :airshed-evidence-governance/isDerivedScenario :airshed-evidence-governance/assessmentDate])
-    (:invariant "Any InterventionProposal with requiresCouncilDecision=true must be linked to a CouncilDecision with isSigned=true before adoption.")
-    (:meaning "Enforces that no policy commitment or facility-identifying publication proceeds without a signed council decision."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :airshed-clean-air-governance/entityId)
+    (:required [:airshed-clean-air-governance/entityId :airshed-clean-air-governance/assessmentId :airshed-clean-air-governance/pm25Concentration :airshed-clean-air-governance/exposedPopulation :airshed-clean-air-governance/assessmentDate :airshed-clean-air-governance/isDerivedScenario])
+    (:invariant "Any InterventionProposal linked to a public-facing output must have a corresponding CouncilDecision with decisionOutcome equal to approved a")
+    (:meaning "Enforces that no policy commitment or facility-identifying publication occurs without a signed council decision."))
 
-  (class :airshed-evidence-governance/InterventionProposal
+  (class :airshed-clean-air-governance/InterventionProposal
     (:extends [:kotoba/Resource])
-    (:implements [:airshed-evidence-governance/DomainGovernedArtifact])
-    (:primary-key :airshed-evidence-governance/entityId)
-    (:required [:airshed-evidence-governance/entityId :airshed-evidence-governance/proposalId :airshed-evidence-governance/proposalType :airshed-evidence-governance/targetSources :airshed-evidence-governance/estimatedImpact :airshed-evidence-governance/requiresCouncilDecision :airshed-evidence-governance/submittedAt])
-    (:invariant "No ActionType in this ontology may invoke external enforcement, disbursement, or regulatory action APIs.")
-    (:meaning "Guarantees the ontology never triggers enforcement, payment, permit action, or GRAP stage execution."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :airshed-clean-air-governance/entityId)
+    (:required [:airshed-clean-air-governance/entityId :airshed-clean-air-governance/proposalId :airshed-clean-air-governance/proposalTitle :airshed-clean-air-governance/expectedImpactPct :airshed-clean-air-governance/estimatedCostCr :airshed-clean-air-governance/submittedAt])
+    (:invariant "Every EmissionSource must link to exactly one AirshedRegion; no emission source may be orphaned or assigned to multiple regions.")
+    (:meaning "Maintains the airshed as the unit of analysis rather than a political city boundary."))
 
-  (class :airshed-evidence-governance/CouncilDecision
+  (class :airshed-clean-air-governance/CouncilDecision
     (:extends [:kotoba/Resource])
-    (:implements [:airshed-evidence-governance/DomainGovernedArtifact])
-    (:primary-key :airshed-evidence-governance/entityId)
-    (:required [:airshed-evidence-governance/entityId :airshed-evidence-governance/decisionId :airshed-evidence-governance/decisionStatus :airshed-evidence-governance/isSigned :airshed-evidence-governance/meetingDate :airshed-evidence-governance/relatedProposalIds])
-    (:invariant "Any output intended for publication must pass a public-safety filter that strips facility-level and household-level identifiers.")
-    (:meaning "Defines the boundary for what may be published: activity briefs that do not identify regulated facilities or household-level data."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :airshed-clean-air-governance/entityId)
+    (:required [:airshed-clean-air-governance/entityId :airshed-clean-air-governance/decisionId :airshed-clean-air-governance/decisionOutcome :airshed-clean-air-governance/signedBy :airshed-clean-air-governance/decisionDate :airshed-clean-air-governance/isPublicRecord])
+    (:invariant "No objectType property marked as egressPermitted may be set to true without a corresponding CouncilDecision authorising the egress.")
+    (:meaning "Enforces the green-cross egress posture defined in ADR-2608130100."))
 
-  (class :airshed-evidence-governance/AccountableInstitution
+  (class :airshed-clean-air-governance/AccountableInstitution
     (:extends [:kotoba/Resource])
-    (:implements [:airshed-evidence-governance/DomainGovernedArtifact])
-    (:primary-key :airshed-evidence-governance/entityId)
-    (:required [:airshed-evidence-governance/entityId :airshed-evidence-governance/institutionCode :airshed-evidence-governance/institutionName :airshed-evidence-governance/jurisdictionLevel :airshed-evidence-governance/engagementStatus :airshed-evidence-governance/lastCommunitySession])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :airshed-clean-air-governance/entityId)
+    (:required [:airshed-clean-air-governance/entityId :airshed-clean-air-governance/institutionCode :airshed-clean-air-governance/institutionName :airshed-clean-air-governance/jurisdictionLevel :airshed-clean-air-governance/activeRoleCount :airshed-clean-air-governance/lastVerified])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "An institution accountable for air quality governance within an airshed, tracked for transition support and engagement."))
+    (:meaning "A government body or regulatory authority accountable for implementing or overseeing interventions within an airshed."))
 
-  (relation :airshed-evidence-governance/airshedContainsSource
-    (:from :airshed-evidence-governance/AirshedRegion)
-    (:to :airshed-evidence-governance/EmissionSource)
-    (:foreign-key :airshed-evidence-governance/entityId))
+  (relation :airshed-clean-air-governance/sourceInRegion
+    (:from :airshed-clean-air-governance/EmissionSource)
+    (:to :airshed-clean-air-governance/AirshedRegion)
+    (:foreign-key :airshed-clean-air-governance/entityId))
 
-  (relation :airshed-evidence-governance/sourceContributesToExposure
-    (:from :airshed-evidence-governance/EmissionSource)
-    (:to :airshed-evidence-governance/ExposureAssessment)
-    (:foreign-key :airshed-evidence-governance/entityId))
+  (relation :airshed-clean-air-governance/assessmentForRegion
+    (:from :airshed-clean-air-governance/ExposureAssessment)
+    (:to :airshed-clean-air-governance/AirshedRegion)
+    (:foreign-key :airshed-clean-air-governance/entityId))
 
-  (relation :airshed-evidence-governance/proposalTargetsSources
-    (:from :airshed-evidence-governance/InterventionProposal)
-    (:to :airshed-evidence-governance/EmissionSource)
-    (:foreign-key :airshed-evidence-governance/entityId))
+  (relation :airshed-clean-air-governance/proposalAddressesAssessment
+    (:from :airshed-clean-air-governance/InterventionProposal)
+    (:to :airshed-clean-air-governance/ExposureAssessment)
+    (:foreign-key :airshed-clean-air-governance/entityId))
 
-  (relation :airshed-evidence-governance/decisionGovernsProposal
-    (:from :airshed-evidence-governance/CouncilDecision)
-    (:to :airshed-evidence-governance/InterventionProposal)
-    (:foreign-key :airshed-evidence-governance/entityId))
+  (relation :airshed-clean-air-governance/decisionOnProposal
+    (:from :airshed-clean-air-governance/CouncilDecision)
+    (:to :airshed-clean-air-governance/InterventionProposal)
+    (:foreign-key :airshed-clean-air-governance/entityId))
 
-  (relation :airshed-evidence-governance/institutionAccountableForRegion
-    (:from :airshed-evidence-governance/AccountableInstitution)
-    (:to :airshed-evidence-governance/AirshedRegion)
-    (:foreign-key :airshed-evidence-governance/entityId))
+  (relation :airshed-clean-air-governance/institutionOverseesRegion
+    (:from :airshed-clean-air-governance/AccountableInstitution)
+    (:to :airshed-clean-air-governance/AirshedRegion)
+    (:foreign-key :airshed-clean-air-governance/entityId))
 
-  (action :airshed-evidence-governance/record-provenance-observation
-    (:target :airshed-evidence-governance/EmissionSource)
+  (cross-relation :airshed-clean-air-governance/airshedCleanAirGovernanceToRepositoryAnchor
+    (:from :airshed-clean-air-governance/AirshedRegion)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :airshed-clean-air-governance/repositoryAnchorId))
+
+  (cross-relation :airshed-clean-air-governance/airshedCleanAirGovernanceToCanonicalParent
+    (:from :airshed-clean-air-governance/AirshedRegion)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :airshed-clean-air-governance/canonicalTargetId))
+
+  (action :airshed-clean-air-governance/register-emission-source
+    (:target :airshed-clean-air-governance/EmissionSource)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Attach a provenance-labelled observation to an emission source, updating the lastObserved timestamp and emission rate."))
+    (:meaning "Registers a new emission source within an airshed with provenance-labelled data and sector classification."))
 
-  (action :airshed-evidence-governance/submit-intervention-proposal
-    (:target :airshed-evidence-governance/InterventionProposal)
+  (action :airshed-clean-air-governance/submit-intervention-proposal
+    (:target :airshed-clean-air-governance/InterventionProposal)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Create a new source-control portfolio or alert proposal for Airshed Council review, flagging whether a signed decision is required."))
+    (:meaning "Submits a source-control portfolio or alert proposal for review by the Airshed Council."))
 
-  (action :airshed-evidence-governance/approve-council-decision
-    (:target :airshed-evidence-governance/CouncilDecision)
+  (action :airshed-clean-air-governance/approve-council-decision
+    (:target :airshed-clean-air-governance/CouncilDecision)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Mark a council decision as approved and signed, enabling associated policy commitments or publications."))
+    (:meaning "Records a signed council decision approving or rejecting an intervention proposal."))
 
-  (action :airshed-evidence-governance/update-exposure-assessment
-    (:target :airshed-evidence-governance/ExposureAssessment)
+  (action :airshed-clean-air-governance/update-exposure-assessment
+    (:target :airshed-clean-air-governance/ExposureAssessment)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Revise a derived exposure scenario or record a new measurement, updating PM2.5 values and exposure level."))
+    (:meaning "Updates or revises an exposure assessment with new monitoring data or modelled scenario results."))
 
-  (action :airshed-evidence-governance/register-community-session
-    (:target :airshed-evidence-governance/AccountableInstitution)
+  (action :airshed-clean-air-governance/record-provenance-observation
+    (:target :airshed-clean-air-governance/EmissionSource)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Log a community engagement session against an accountable institution, updating engagement status and session timestamp."))
+    (:meaning "Appends a provenance-labelled observation to an emission source record for auditability."))
 
 )

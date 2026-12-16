@@ -1,7 +1,7 @@
 export {
   approveCouncilDecision,
   recordProvenanceObservation,
-  registerCommunitySession,
+  registerEmissionSource,
   submitInterventionProposal,
   updateExposureAssessment,
 } from './ontology/actions.js';
@@ -16,7 +16,9 @@ export {
   CouncilDecision,
   EmissionSource,
   ExposureAssessment,
+  RepositoryAnchor,
   InterventionProposal,
+  SekaiShushuDomain,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

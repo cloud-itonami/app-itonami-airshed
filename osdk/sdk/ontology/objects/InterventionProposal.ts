@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { EmissionSource } from './EmissionSource.js';
+import type { ExposureAssessment } from './ExposureAssessment.js';
 import type { CouncilDecision } from './CouncilDecision.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -18,26 +18,34 @@ import type {
 
 export namespace InterventionProposal {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
-    | 'estimatedImpact'
+    | 'estimatedCostCr'
     | 'executionMode'
+    | 'expectedImpactPct'
     | 'governanceStatus'
+    | 'ontologyVerificationState'
     | 'proposalId'
-    | 'proposalType'
-    | 'requiresCouncilDecision'
+    | 'proposalTitle'
+    | 'repositoryAnchorId'
     | 'submittedAt'
-    | 'targetSources'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly decision: $SingleLinkAccessor<CouncilDecision>;
-    readonly targetedSources: EmissionSource.ObjectSet;
+    readonly assessment: ExposureAssessment.ObjectSet;
+    readonly decisions: $SingleLinkAccessor<CouncilDecision>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -59,9 +67,9 @@ export namespace InterventionProposal {
     /**
      *   property status: active
      *
-     *   display name: 'EstimatedImpact'
+     *   display name: 'EstimatedCostCr'
      */
-    readonly estimatedImpact: $PropType['double'] | undefined;
+    readonly estimatedCostCr: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -71,9 +79,21 @@ export namespace InterventionProposal {
     /**
      *   property status: active
      *
+     *   display name: 'ExpectedImpactPct'
+     */
+    readonly expectedImpactPct: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -83,27 +103,21 @@ export namespace InterventionProposal {
     /**
      *   property status: active
      *
-     *   display name: 'ProposalType'
+     *   display name: 'ProposalTitle'
      */
-    readonly proposalType: $PropType['string'] | undefined;
+    readonly proposalTitle: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequiresCouncilDecision'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly requiresCouncilDecision: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'SubmittedAt'
      */
     readonly submittedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TargetSources'
-     */
-    readonly targetSources: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -146,7 +160,7 @@ export interface InterventionProposal extends $ObjectTypeDefinition {
     strictProps: InterventionProposal.StrictProps;
     requiredProps: 'entityId';
     apiName: 'InterventionProposal';
-    description: 'A proposed source-control portfolio or alert for consideration by the Airshed Council; never auto-executed.';
+    description: 'A proposed source-control portfolio or alert for the Airshed Council, containing recommended interventions with expected impact estimates.';
     displayName: 'Intervention Proposal';
     icon: {
       type: 'blueprint';
@@ -155,19 +169,25 @@ export interface InterventionProposal extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      decision: $ObjectMetadata.Link<CouncilDecision, false>;
-      targetedSources: $ObjectMetadata.Link<EmissionSource, true>;
+      assessment: $ObjectMetadata.Link<ExposureAssessment, true>;
+      decisions: $ObjectMetadata.Link<CouncilDecision, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -189,9 +209,9 @@ export interface InterventionProposal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EstimatedImpact'
+       *   display name: 'EstimatedCostCr'
        */
-      estimatedImpact: $PropertyDef<'double', 'nullable', 'single'>;
+      estimatedCostCr: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -201,9 +221,21 @@ export interface InterventionProposal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'ExpectedImpactPct'
+       */
+      expectedImpactPct: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,27 +245,21 @@ export interface InterventionProposal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ProposalType'
+       *   display name: 'ProposalTitle'
        */
-      proposalType: $PropertyDef<'string', 'nullable', 'single'>;
+      proposalTitle: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequiresCouncilDecision'
+       *   display name: 'RepositoryAnchorId'
        */
-      requiresCouncilDecision: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'SubmittedAt'
        */
       submittedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TargetSources'
-       */
-      targetSources: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

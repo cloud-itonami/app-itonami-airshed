@@ -23,6 +23,12 @@ export namespace updateExposureAssessment {
       nullable: false;
       type: 'string';
     };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -47,11 +53,11 @@ export namespace updateExposureAssessment {
       nullable: false;
       type: 'string';
     };
-    exposureLevel: {
-      displayName: 'ExposureLevel';
+    exposedPopulation: {
+      displayName: 'ExposedPopulation';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'integer';
     };
     governanceStatus: {
       displayName: 'GovernanceStatus';
@@ -65,11 +71,23 @@ export namespace updateExposureAssessment {
       nullable: true;
       type: 'boolean';
     };
-    pm25AnnualMean: {
-      displayName: 'Pm25AnnualMean';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    pm25Concentration: {
+      displayName: 'Pm25Concentration';
       multiplicity: false;
       nullable: false;
       type: 'double';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,12 +104,14 @@ export namespace updateExposureAssessment {
   };
 
   /**
-   * Revise a derived exposure scenario or record a new measurement, updating PM2.5 values and exposure level.
+   * Updates or revises an exposure assessment with new monitoring data or modelled scenario results.
    */
   export interface Params {
     readonly assessmentDate?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly assessmentId: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -101,13 +121,17 @@ export namespace updateExposureAssessment {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly exposureLevel: ActionParam.PrimitiveType<'string'>;
+    readonly exposedPopulation: ActionParam.PrimitiveType<'integer'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly isDerivedScenario?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly pm25AnnualMean: ActionParam.PrimitiveType<'double'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly pm25Concentration: ActionParam.PrimitiveType<'double'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace updateExposureAssessment {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Revise a derived exposure scenario or record a new measurement, updating PM2.5 values and exposure level.
+     * Updates or revises an exposure assessment with new monitoring data or modelled scenario results.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: updateExposureAssessment.Params,
@@ -132,7 +156,7 @@ export namespace updateExposureAssessment {
 }
 
 /**
- * Revise a derived exposure scenario or record a new measurement, updating PM2.5 values and exposure level.
+ * Updates or revises an exposure assessment with new monitoring data or modelled scenario results.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
@@ -140,21 +164,24 @@ export namespace updateExposureAssessment {
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"timestamp">} [assessmentDate]
  * @param {ActionParam.PrimitiveType<"string">} assessmentId
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} exposureLevel
+ * @param {ActionParam.PrimitiveType<"integer">} exposedPopulation
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isDerivedScenario]
- * @param {ActionParam.PrimitiveType<"double">} pm25AnnualMean
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"double">} pm25Concentration
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface updateExposureAssessment extends ActionDefinition<updateExposureAssessment.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'updateExposureAssessment';
-    description: 'Revise a derived exposure scenario or record a new measurement, updating PM2.5 values and exposure level.';
+    description: 'Updates or revises an exposure assessment with new monitoring data or modelled scenario results.';
     displayName: 'Update Exposure Assessment';
     modifiedEntities: {
       ExposureAssessment: {

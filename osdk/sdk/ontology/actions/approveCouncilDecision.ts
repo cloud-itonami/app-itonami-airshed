@@ -11,10 +11,22 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace approveCouncilDecision {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
+      type: 'timestamp';
+    };
+    decisionDate: {
+      displayName: 'DecisionDate';
+      multiplicity: false;
+      nullable: true;
       type: 'timestamp';
     };
     decisionId: {
@@ -23,8 +35,8 @@ export namespace approveCouncilDecision {
       nullable: false;
       type: 'string';
     };
-    decisionStatus: {
-      displayName: 'DecisionStatus';
+    decisionOutcome: {
+      displayName: 'DecisionOutcome';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -53,22 +65,28 @@ export namespace approveCouncilDecision {
       nullable: false;
       type: 'string';
     };
-    isSigned: {
-      displayName: 'IsSigned';
+    isPublicRecord: {
+      displayName: 'IsPublicRecord';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'boolean';
     };
-    meetingDate: {
-      displayName: 'MeetingDate';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
-    relatedProposalIds: {
-      displayName: 'RelatedProposalIds';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    signedBy: {
+      displayName: 'SignedBy';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     updatedAt: {
@@ -86,14 +104,18 @@ export namespace approveCouncilDecision {
   };
 
   /**
-   * Mark a council decision as approved and signed, enabling associated policy commitments or publications.
+   * Records a signed council decision approving or rejecting an intervention proposal.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly decisionDate?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly decisionId: ActionParam.PrimitiveType<'string'>;
 
-    readonly decisionStatus: ActionParam.PrimitiveType<'string'>;
+    readonly decisionOutcome: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -103,11 +125,13 @@ export namespace approveCouncilDecision {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isSigned: ActionParam.PrimitiveType<'boolean'>;
+    readonly isPublicRecord?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly meetingDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly relatedProposalIds?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly signedBy: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace approveCouncilDecision {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Mark a council decision as approved and signed, enabling associated policy commitments or publications.
+     * Records a signed council decision approving or rejecting an intervention proposal.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: approveCouncilDecision.Params,
@@ -132,29 +156,32 @@ export namespace approveCouncilDecision {
 }
 
 /**
- * Mark a council decision as approved and signed, enabling associated policy commitments or publications.
+ * Records a signed council decision approving or rejecting an intervention proposal.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"timestamp">} [decisionDate]
  * @param {ActionParam.PrimitiveType<"string">} decisionId
- * @param {ActionParam.PrimitiveType<"string">} decisionStatus
+ * @param {ActionParam.PrimitiveType<"string">} decisionOutcome
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isSigned
- * @param {ActionParam.PrimitiveType<"timestamp">} [meetingDate]
- * @param {ActionParam.PrimitiveType<"string">} [relatedProposalIds]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isPublicRecord]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} signedBy
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface approveCouncilDecision extends ActionDefinition<approveCouncilDecision.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'approveCouncilDecision';
-    description: 'Mark a council decision as approved and signed, enabling associated policy commitments or publications.';
+    description: 'Records a signed council decision approving or rejecting an intervention proposal.';
     displayName: 'Approve Council Decision';
     modifiedEntities: {
       CouncilDecision: {

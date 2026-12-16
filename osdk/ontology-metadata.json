@@ -2,7 +2,7 @@
   "actionTypes": {
     "approve-council-decision": {
       "apiName": "approve-council-decision",
-      "description": "Mark a council decision as approved and signed, enabling associated policy commitments or publications.",
+      "description": "Records a signed council decision approving or rejecting an intervention proposal.",
       "displayName": "Approve Council Decision",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -18,6 +27,15 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "decisionDate": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "DecisionDate",
+          "required": false,
           "typeClasses": []
         },
         "decisionId": {
@@ -29,12 +47,12 @@
           "required": true,
           "typeClasses": []
         },
-        "decisionStatus": {
+        "decisionOutcome": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "DecisionStatus",
+          "displayName": "DecisionOutcome",
           "required": true,
           "typeClasses": []
         },
@@ -118,31 +136,40 @@
             }
           }
         },
-        "isSigned": {
+        "isPublicRecord": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsSigned",
-          "required": true,
-          "typeClasses": []
-        },
-        "meetingDate": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "MeetingDate",
+          "displayName": "IsPublicRecord",
           "required": false,
           "typeClasses": []
         },
-        "relatedProposalIds": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RelatedProposalIds",
+          "displayName": "OntologyVerificationState",
           "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "signedBy": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SignedBy",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -169,7 +196,7 @@
     },
     "record-provenance-observation": {
       "apiName": "record-provenance-observation",
-      "description": "Attach a provenance-labelled observation to an emission source, updating the lastObserved timestamp and emission rate.",
+      "description": "Appends a provenance-labelled observation to an emission source record for auditability.",
       "displayName": "Record Provenance Observation",
       "operations": [
         {
@@ -178,6 +205,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -196,13 +232,13 @@
           "required": true,
           "typeClasses": []
         },
-        "emissionRateTpy": {
+        "emissionRateTpa": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "EmissionRateTpy",
-          "required": false,
+          "displayName": "EmissionRateTpa",
+          "required": true,
           "typeClasses": []
         },
         "entityId": {
@@ -276,21 +312,21 @@
             }
           }
         },
-        "isPrimary": {
+        "isRegulated": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsPrimary",
-          "required": true,
+          "displayName": "IsRegulated",
+          "required": false,
           "typeClasses": []
         },
-        "lastObserved": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "LastObserved",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -300,6 +336,15 @@
           },
           "description": "",
           "displayName": "ProvenanceLabel",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -343,17 +388,26 @@
       "rid": "ri.action.record-provenance-observation",
       "status": "ACTIVE"
     },
-    "register-community-session": {
-      "apiName": "register-community-session",
-      "description": "Log a community engagement session against an accountable institution, updating engagement status and session timestamp.",
-      "displayName": "Register Community Session",
+    "register-emission-source": {
+      "apiName": "register-emission-source",
+      "description": "Registers a new emission source within an airshed with provenance-labelled data and sector classification.",
+      "displayName": "Register Emission Source",
       "operations": [
         {
-          "objectTypeApiName": "AccountableInstitution",
+          "objectTypeApiName": "EmissionSource",
           "type": "createObject"
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -372,13 +426,13 @@
           "required": true,
           "typeClasses": []
         },
-        "engagementStatus": {
+        "emissionRateTpa": {
           "dataType": {
-            "type": "string"
+            "type": "double"
           },
           "description": "",
-          "displayName": "EngagementStatus",
-          "required": false,
+          "displayName": "EmissionRateTpa",
+          "required": true,
           "typeClasses": []
         },
         "entityId": {
@@ -452,40 +506,58 @@
             }
           }
         },
-        "institutionCode": {
+        "isRegulated": {
           "dataType": {
-            "type": "string"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "InstitutionCode",
-          "required": true,
-          "typeClasses": []
-        },
-        "institutionName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "InstitutionName",
-          "required": true,
-          "typeClasses": []
-        },
-        "jurisdictionLevel": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "JurisdictionLevel",
-          "required": true,
-          "typeClasses": []
-        },
-        "lastCommunitySession": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "LastCommunitySession",
+          "displayName": "IsRegulated",
           "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "provenanceLabel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ProvenanceLabel",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sourceCategory": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceCategory",
+          "required": true,
+          "typeClasses": []
+        },
+        "sourceCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceCode",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -507,12 +579,12 @@
           "typeClasses": []
         }
       },
-      "rid": "ri.action.register-community-session",
+      "rid": "ri.action.register-emission-source",
       "status": "ACTIVE"
     },
     "submit-intervention-proposal": {
       "apiName": "submit-intervention-proposal",
-      "description": "Create a new source-control portfolio or alert proposal for Airshed Council review, flagging whether a signed decision is required.",
+      "description": "Submits a source-control portfolio or alert proposal for review by the Airshed Council.",
       "displayName": "Submit Intervention Proposal",
       "operations": [
         {
@@ -521,6 +593,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -548,12 +629,12 @@
           "required": true,
           "typeClasses": []
         },
-        "estimatedImpact": {
+        "estimatedCostCr": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "EstimatedImpact",
+          "displayName": "EstimatedCostCr",
           "required": false,
           "typeClasses": []
         },
@@ -583,6 +664,15 @@
               }
             }
           }
+        },
+        "expectedImpactPct": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "ExpectedImpactPct",
+          "required": true,
+          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -619,6 +709,15 @@
             }
           }
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "proposalId": {
           "dataType": {
             "type": "string"
@@ -628,21 +727,21 @@
           "required": true,
           "typeClasses": []
         },
-        "proposalType": {
+        "proposalTitle": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ProposalType",
+          "displayName": "ProposalTitle",
           "required": true,
           "typeClasses": []
         },
-        "requiresCouncilDecision": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "RequiresCouncilDecision",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -653,15 +752,6 @@
           "description": "",
           "displayName": "SubmittedAt",
           "required": false,
-          "typeClasses": []
-        },
-        "targetSources": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "TargetSources",
-          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -688,7 +778,7 @@
     },
     "update-exposure-assessment": {
       "apiName": "update-exposure-assessment",
-      "description": "Revise a derived exposure scenario or record a new measurement, updating PM2.5 values and exposure level.",
+      "description": "Updates or revises an exposure assessment with new monitoring data or modelled scenario results.",
       "displayName": "Update Exposure Assessment",
       "operations": [
         {
@@ -713,6 +803,15 @@
           "description": "",
           "displayName": "AssessmentId",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -769,12 +868,12 @@
             }
           }
         },
-        "exposureLevel": {
+        "exposedPopulation": {
           "dataType": {
-            "type": "string"
+            "type": "integer"
           },
           "description": "",
-          "displayName": "ExposureLevel",
+          "displayName": "ExposedPopulation",
           "required": true,
           "typeClasses": []
         },
@@ -822,13 +921,31 @@
           "required": false,
           "typeClasses": []
         },
-        "pm25AnnualMean": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "pm25Concentration": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "Pm25AnnualMean",
+          "displayName": "Pm25Concentration",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -856,117 +973,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-airshed under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "AccountableInstitution": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -975,10 +1084,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "accountableRegions",
+          "apiName": "region",
           "cardinality": "MANY",
-          "displayName": "accountableRegions",
-          "linkTypeRid": "ri.AccountableInstitution.institution-accountable-for-region.AirshedRegion",
+          "displayName": "region",
+          "linkTypeRid": "ri.AccountableInstitution.institution-oversees-region.AirshedRegion",
           "objectTypeApiName": "AirshedRegion",
           "status": "ACTIVE"
         }
@@ -987,7 +1096,7 @@
         "aliases": [],
         "apiName": "AccountableInstitution",
         "datasources": [],
-        "description": "An institution accountable for air quality governance within an airshed, tracked for transition support and engagement.",
+        "description": "A government body or regulatory authority accountable for implementing or overseeing interventions within an airshed.",
         "displayName": "Accountable Institution",
         "icon": {
           "color": "#2D72D2",
@@ -997,6 +1106,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "activeRoleCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ActiveRoleCount",
+            "rid": "ri.AccountableInstitution.activeRoleCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.AccountableInstitution.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1015,18 +1148,6 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.AccountableInstitution.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "engagementStatus": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EngagementStatus",
-            "rid": "ri.AccountableInstitution.engagementStatus",
             "status": {
               "type": "active"
             },
@@ -1105,12 +1226,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastCommunitySession": {
+          "lastVerified": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastCommunitySession",
-            "rid": "ri.AccountableInstitution.lastCommunitySession",
+            "displayName": "LastVerified",
+            "rid": "ri.AccountableInstitution.lastVerified",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.AccountableInstitution.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.AccountableInstitution.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1151,7 +1296,7 @@
     "AirshedRegion": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1160,20 +1305,48 @@
       },
       "linkTypes": [
         {
-          "apiName": "emissionSources",
-          "cardinality": "MANY",
-          "displayName": "emissionSources",
-          "linkTypeRid": "ri.AirshedRegion.airshed-contains-source.EmissionSource",
+          "apiName": "sources",
+          "cardinality": "ONE",
+          "displayName": "sources",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.EmissionSource.source-in-region.AirshedRegion",
           "objectTypeApiName": "EmissionSource",
           "status": "ACTIVE"
         },
         {
-          "apiName": "institution",
+          "apiName": "assessments",
           "cardinality": "ONE",
-          "displayName": "institution",
+          "displayName": "assessments",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.AccountableInstitution.institution-accountable-for-region.AirshedRegion",
+          "linkTypeRid": "ri.ExposureAssessment.assessment-for-region.AirshedRegion",
+          "objectTypeApiName": "ExposureAssessment",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "institutions",
+          "cardinality": "ONE",
+          "displayName": "institutions",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.AccountableInstitution.institution-oversees-region.AirshedRegion",
           "objectTypeApiName": "AccountableInstitution",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.airshed-clean-air-governance-to-repository-anchor.AirshedRegion",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.airshed-clean-air-governance-to-canonical-parent.AirshedRegion",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1181,7 +1354,7 @@
         "aliases": [],
         "apiName": "AirshedRegion",
         "datasources": [],
-        "description": "A geographic airshed unit of analysis (e.g., Delhi-NCR / Indo-Gangetic Plain) that may span multiple state borders.",
+        "description": "A geographic airshed unit of analysis (e.g., Delhi-NCR / Indo-Gangetic Plain) that transcends political boundaries and captures both primary and secondary PM2.5 sources.",
         "displayName": "Airshed Region",
         "icon": {
           "color": "#2D72D2",
@@ -1197,6 +1370,18 @@
             },
             "displayName": "AreaKm2",
             "rid": "ri.AirshedRegion.areaKm2",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.AirshedRegion.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1263,12 +1448,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastAssessment": {
+          "lastUpdated": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastAssessment",
-            "rid": "ri.AirshedRegion.lastAssessment",
+            "displayName": "LastUpdated",
+            "rid": "ri.AirshedRegion.lastUpdated",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.AirshedRegion.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1311,6 +1508,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.AirshedRegion.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "updatedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1345,7 +1554,7 @@
     "CouncilDecision": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1354,10 +1563,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "governedProposals",
+          "apiName": "proposal",
           "cardinality": "MANY",
-          "displayName": "governedProposals",
-          "linkTypeRid": "ri.CouncilDecision.decision-governs-proposal.InterventionProposal",
+          "displayName": "proposal",
+          "linkTypeRid": "ri.CouncilDecision.decision-on-proposal.InterventionProposal",
           "objectTypeApiName": "InterventionProposal",
           "status": "ACTIVE"
         }
@@ -1366,7 +1575,7 @@
         "aliases": [],
         "apiName": "CouncilDecision",
         "datasources": [],
-        "description": "A signed meeting decision by the Airshed Council governing policy commitments or publications.",
+        "description": "A signed decision by the Airshed Council approving or rejecting an intervention proposal, constituting a policy commitment.",
         "displayName": "Council Decision",
         "icon": {
           "color": "#2D72D2",
@@ -1376,12 +1585,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CouncilDecision.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.CouncilDecision.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "decisionDate": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "DecisionDate",
+            "rid": "ri.CouncilDecision.decisionDate",
             "status": {
               "type": "active"
             },
@@ -1400,12 +1633,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "decisionStatus": {
+          "decisionOutcome": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "DecisionStatus",
-            "rid": "ri.CouncilDecision.decisionStatus",
+            "displayName": "DecisionOutcome",
+            "rid": "ri.CouncilDecision.decisionOutcome",
             "status": {
               "type": "active"
             },
@@ -1460,36 +1693,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isSigned": {
+          "isPublicRecord": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsSigned",
-            "rid": "ri.CouncilDecision.isSigned",
+            "displayName": "IsPublicRecord",
+            "rid": "ri.CouncilDecision.isPublicRecord",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "meetingDate": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "MeetingDate",
-            "rid": "ri.CouncilDecision.meetingDate",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "relatedProposalIds": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RelatedProposalIds",
-            "rid": "ri.CouncilDecision.relatedProposalIds",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CouncilDecision.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CouncilDecision.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "signedBy": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SignedBy",
+            "rid": "ri.CouncilDecision.signedBy",
             "status": {
               "type": "active"
             },
@@ -1530,7 +1775,7 @@
     "EmissionSource": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1539,29 +1784,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "airshedRegion",
-          "cardinality": "ONE",
-          "displayName": "airshedRegion",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.AirshedRegion.airshed-contains-source.EmissionSource",
-          "objectTypeApiName": "AirshedRegion",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "exposureAssessments",
+          "apiName": "region",
           "cardinality": "MANY",
-          "displayName": "exposureAssessments",
-          "linkTypeRid": "ri.EmissionSource.source-contributes-to-exposure.ExposureAssessment",
-          "objectTypeApiName": "ExposureAssessment",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "proposal",
-          "cardinality": "ONE",
-          "displayName": "proposal",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.InterventionProposal.proposal-targets-sources.EmissionSource",
-          "objectTypeApiName": "InterventionProposal",
+          "displayName": "region",
+          "linkTypeRid": "ri.EmissionSource.source-in-region.AirshedRegion",
+          "objectTypeApiName": "AirshedRegion",
           "status": "ACTIVE"
         }
       ],
@@ -1569,7 +1796,7 @@
         "aliases": [],
         "apiName": "EmissionSource",
         "datasources": [],
-        "description": "A primary or secondary source of PM2.5 and its precursors within an airshed, with provenance-labelled observations.",
+        "description": "A point, line, or area source of PM2.5 or its precursors within an airshed, classified by sector and fuel type.",
         "displayName": "Emission Source",
         "icon": {
           "color": "#2D72D2",
@@ -1579,6 +1806,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.EmissionSource.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1603,12 +1842,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "emissionRateTpy": {
+          "emissionRateTpa": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "EmissionRateTpy",
-            "rid": "ri.EmissionSource.emissionRateTpy",
+            "displayName": "EmissionRateTpa",
+            "rid": "ri.EmissionSource.emissionRateTpa",
             "status": {
               "type": "active"
             },
@@ -1651,24 +1890,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isPrimary": {
+          "isRegulated": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsPrimary",
-            "rid": "ri.EmissionSource.isPrimary",
+            "displayName": "IsRegulated",
+            "rid": "ri.EmissionSource.isRegulated",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastObserved": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "LastObserved",
-            "rid": "ri.EmissionSource.lastObserved",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.EmissionSource.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1681,6 +1920,18 @@
             },
             "displayName": "ProvenanceLabel",
             "rid": "ri.EmissionSource.provenanceLabel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.EmissionSource.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1745,7 +1996,7 @@
     "ExposureAssessment": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1754,12 +2005,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "source",
+          "apiName": "region",
+          "cardinality": "MANY",
+          "displayName": "region",
+          "linkTypeRid": "ri.ExposureAssessment.assessment-for-region.AirshedRegion",
+          "objectTypeApiName": "AirshedRegion",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "proposals",
           "cardinality": "ONE",
-          "displayName": "source",
+          "displayName": "proposals",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.EmissionSource.source-contributes-to-exposure.ExposureAssessment",
-          "objectTypeApiName": "EmissionSource",
+          "linkTypeRid": "ri.InterventionProposal.proposal-addresses-assessment.ExposureAssessment",
+          "objectTypeApiName": "InterventionProposal",
           "status": "ACTIVE"
         }
       ],
@@ -1767,7 +2026,7 @@
         "aliases": [],
         "apiName": "ExposureAssessment",
         "datasources": [],
-        "description": "A derived scenario or measurement capturing population-level PM2.5 exposure within an airshed.",
+        "description": "A derived scenario quantifying population-level exposure to PM2.5 concentrations within a given airshed and time window.",
         "displayName": "Exposure Assessment",
         "icon": {
           "color": "#2D72D2",
@@ -1795,6 +2054,18 @@
             },
             "displayName": "AssessmentId",
             "rid": "ri.ExposureAssessment.assessmentId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ExposureAssessment.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1849,12 +2120,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "exposureLevel": {
+          "exposedPopulation": {
             "dataType": {
-              "type": "string"
+              "type": "integer"
             },
-            "displayName": "ExposureLevel",
-            "rid": "ri.ExposureAssessment.exposureLevel",
+            "displayName": "ExposedPopulation",
+            "rid": "ri.ExposureAssessment.exposedPopulation",
             "status": {
               "type": "active"
             },
@@ -1885,12 +2156,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "pm25AnnualMean": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ExposureAssessment.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "pm25Concentration": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "Pm25AnnualMean",
-            "rid": "ri.ExposureAssessment.pm25AnnualMean",
+            "displayName": "Pm25Concentration",
+            "rid": "ri.ExposureAssessment.pm25Concentration",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ExposureAssessment.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1931,7 +2226,7 @@
     "InterventionProposal": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1940,19 +2235,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "targetedSources",
+          "apiName": "assessment",
           "cardinality": "MANY",
-          "displayName": "targetedSources",
-          "linkTypeRid": "ri.InterventionProposal.proposal-targets-sources.EmissionSource",
-          "objectTypeApiName": "EmissionSource",
+          "displayName": "assessment",
+          "linkTypeRid": "ri.InterventionProposal.proposal-addresses-assessment.ExposureAssessment",
+          "objectTypeApiName": "ExposureAssessment",
           "status": "ACTIVE"
         },
         {
-          "apiName": "decision",
+          "apiName": "decisions",
           "cardinality": "ONE",
-          "displayName": "decision",
+          "displayName": "decisions",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CouncilDecision.decision-governs-proposal.InterventionProposal",
+          "linkTypeRid": "ri.CouncilDecision.decision-on-proposal.InterventionProposal",
           "objectTypeApiName": "CouncilDecision",
           "status": "ACTIVE"
         }
@@ -1961,7 +2256,7 @@
         "aliases": [],
         "apiName": "InterventionProposal",
         "datasources": [],
-        "description": "A proposed source-control portfolio or alert for consideration by the Airshed Council; never auto-executed.",
+        "description": "A proposed source-control portfolio or alert for the Airshed Council, containing recommended interventions with expected impact estimates.",
         "displayName": "Intervention Proposal",
         "icon": {
           "color": "#2D72D2",
@@ -1971,6 +2266,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.InterventionProposal.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -2007,12 +2314,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "estimatedImpact": {
+          "estimatedCostCr": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "EstimatedImpact",
-            "rid": "ri.InterventionProposal.estimatedImpact",
+            "displayName": "EstimatedCostCr",
+            "rid": "ri.InterventionProposal.estimatedCostCr",
             "status": {
               "type": "active"
             },
@@ -2031,12 +2338,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "expectedImpactPct": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ExpectedImpactPct",
+            "rid": "ri.InterventionProposal.expectedImpactPct",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
             },
             "displayName": "GovernanceStatus",
             "rid": "ri.InterventionProposal.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.InterventionProposal.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -2055,24 +2386,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "proposalType": {
+          "proposalTitle": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProposalType",
-            "rid": "ri.InterventionProposal.proposalType",
+            "displayName": "ProposalTitle",
+            "rid": "ri.InterventionProposal.proposalTitle",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "requiresCouncilDecision": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "RequiresCouncilDecision",
-            "rid": "ri.InterventionProposal.requiresCouncilDecision",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.InterventionProposal.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2085,18 +2416,6 @@
             },
             "displayName": "SubmittedAt",
             "rid": "ri.InterventionProposal.submittedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "targetSources": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "TargetSources",
-            "rid": "ri.InterventionProposal.targetSources",
             "status": {
               "type": "active"
             },
@@ -2133,54 +2452,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "airshedCleanAirGovernanceGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "airshedCleanAirGovernanceGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.airshed-clean-air-governance-to-repository-anchor.AirshedRegion",
+          "objectTypeApiName": "AirshedRegion",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "airshedCleanAirGovernanceDomainItems",
+          "cardinality": "MANY",
+          "displayName": "airshedCleanAirGovernanceDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.airshed-clean-air-governance-to-canonical-parent.AirshedRegion",
+          "objectTypeApiName": "AirshedRegion",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiAirshed",
-    "description": "An auditable ontology for tracking airshed sources, exposure, interventions, and accountable institutions within the India Clean Air System-of-Systems pilot, producing proposals for a human Airshed Co",
+    "description": "An auditable ontology for tracking airshed emission sources, exposure assessments, intervention proposals, and council decisions within the India Clean Air System-of-Systems pilot.",
     "displayName": "Airshed Evidence & Governance Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-airshed-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

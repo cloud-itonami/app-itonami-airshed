@@ -2,7 +2,10 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { EmissionSource } from './EmissionSource.js';
+import type { ExposureAssessment } from './ExposureAssessment.js';
 import type { AccountableInstitution } from './AccountableInstitution.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,21 +22,27 @@ import type {
 export namespace AirshedRegion {
   export type PropertyKeys =
     | 'areaKm2'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastAssessment'
+    | 'lastUpdated'
+    | 'ontologyVerificationState'
     | 'populationExposure'
     | 'regionCode'
     | 'regionName'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly emissionSources: EmissionSource.ObjectSet;
-    readonly institution: $SingleLinkAccessor<AccountableInstitution>;
+    readonly assessments: $SingleLinkAccessor<ExposureAssessment>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly institutions: $SingleLinkAccessor<AccountableInstitution>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly sources: $SingleLinkAccessor<EmissionSource>;
   }
 
   export interface Props {
@@ -43,6 +52,12 @@ export namespace AirshedRegion {
      *   display name: 'AreaKm2'
      */
     readonly areaKm2: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -76,9 +91,15 @@ export namespace AirshedRegion {
     /**
      *   property status: active
      *
-     *   display name: 'LastAssessment'
+     *   display name: 'LastUpdated'
      */
-    readonly lastAssessment: $PropType['timestamp'] | undefined;
+    readonly lastUpdated: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -97,6 +118,12 @@ export namespace AirshedRegion {
      *   display name: 'RegionName'
      */
     readonly regionName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +166,7 @@ export interface AirshedRegion extends $ObjectTypeDefinition {
     strictProps: AirshedRegion.StrictProps;
     requiredProps: 'entityId';
     apiName: 'AirshedRegion';
-    description: 'A geographic airshed unit of analysis (e.g., Delhi-NCR / Indo-Gangetic Plain) that may span multiple state borders.';
+    description: 'A geographic airshed unit of analysis (e.g., Delhi-NCR / Indo-Gangetic Plain) that transcends political boundaries and captures both primary and secondary PM2.5 sources.';
     displayName: 'Airshed Region';
     icon: {
       type: 'blueprint';
@@ -148,14 +175,17 @@ export interface AirshedRegion extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      emissionSources: $ObjectMetadata.Link<EmissionSource, true>;
-      institution: $ObjectMetadata.Link<AccountableInstitution, false>;
+      assessments: $ObjectMetadata.Link<ExposureAssessment, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      institutions: $ObjectMetadata.Link<AccountableInstitution, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      sources: $ObjectMetadata.Link<EmissionSource, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -167,6 +197,12 @@ export interface AirshedRegion extends $ObjectTypeDefinition {
        *   display name: 'AreaKm2'
        */
       areaKm2: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,9 +236,15 @@ export interface AirshedRegion extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastAssessment'
+       *   display name: 'LastUpdated'
        */
-      lastAssessment: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -221,6 +263,12 @@ export interface AirshedRegion extends $ObjectTypeDefinition {
        *   display name: 'RegionName'
        */
       regionName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
